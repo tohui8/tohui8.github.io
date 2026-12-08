@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOHUI STUDIO — 1인 AI 자동화 스튜디오</title>
+<meta name="description" content="기획·제작·배포를 한 사람이 끝내는 1인 AI 자동화 스튜디오. 3D 인터랙티브 웹, AI 콘텐츠 자동화, 프롬프트 엔지니어링, 소액 MVP 제작.">
+<meta name="theme-color" content="#06080f">
+<meta name="author" content="TOHUI STUDIO">
+<link rel="canonical" href="https://tohui8.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TOHUI STUDIO">
+<meta property="og:title" content="TOHUI STUDIO — 아이디어를 하루 만에 작동하는 제품으로">
+<meta property="og:description" content="3D 인터랙티브 웹 · AI 콘텐츠 자동화 · 프롬프트 엔지니어링 · 소액 MVP. 직접 만들고 배포해서 지금 운영 중인 프로덕트 3개.">
+<meta property="og:url" content="https://tohui8.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tohui8.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOHUI STUDIO — 1인 AI 자동화 스튜디오">
+<meta name="twitter:description" content="아이디어를 하루 만에 작동하는 제품으로. 3D 웹 · AI 자동화 · 프롬프트 · MVP 제작.">
+<meta name="twitter:image" content="https://tohui8.github.io/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%230a0e18'/%3E%3Cpath d='M50 18 78 34v32L50 82 22 66V34z' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M50 18v32l28 16M50 50 22 66' fill='none' stroke='%23818cf8' stroke-width='3' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "TOHUI STUDIO",
+  "alternateName": "토후이 스튜디오",
+  "url": "https://tohui8.github.io/",
+  "description": "1인 AI 자동화 스튜디오. 3D 인터랙티브 웹, AI 콘텐츠·SNS 자동화, 프롬프트 엔지니어링, 소액 MVP 제작.",
+  "areaServed": "KR",
+  "knowsAbout": ["Three.js", "WebGL", "AI 자동화", "프롬프트 엔지니어링", "GitHub Pages"],
+  "sameAs": [
+    "https://www.instagram.com/isuyeon682/",
+    "https://github.com/tohui8",
+    "https://litt.ly/isuyeon682"
+  ]
+}
+</script>
+
+<!-- 오류 수집: 렌더링 문제를 조용히 기록만 하고 화면에는 영향을 주지 않습니다. -->
+<script>
+  window.__studioErrors = [];
+  addEventListener("error", function (e) { window.__studioErrors.push(String((e && e.message) || (e && e.error) || "error")); }, true);
+  addEventListener("unhandledrejection", function (e) { window.__studioErrors.push("promise: " + ((e && e.reason && e.reason.message) || e.reason)); });
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<!-- 3D 배경 캔버스 -->
+<canvas id="scene" class="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="site-head" id="siteHead">
+  <div class="shell head-inner">
+    <a class="brand" href="#top" aria-label="TOHUI STUDIO 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <path d="M16 4.5 27 10.8v10.4L16 27.5 5 21.2V10.8z" stroke="url(#bm)" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M16 4.5v11.4L27 21.2M16 15.9 5 21.2" stroke="url(#bm2)" stroke-width="1.1" opacity=".75"/>
+          <circle cx="16" cy="15.9" r="2.1" fill="#38bdf8"/>
+          <defs>
+            <linearGradient id="bm" x1="4" y1="4" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#34d399"/>
+            </linearGradient>
+            <linearGradient id="bm2" x1="4" y1="8" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" data-brand-name>TOHUI</span>
+        <span class="brand-sub" data-brand-sub>STUDIO</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="주요 섹션" id="nav">
+      <a href="#works">작품</a>
+      <a href="#services">서비스</a>
+      <a href="#stack">스택</a>
+      <a href="#contact">문의</a>
+    </nav>
+
+    <a class="btn btn-glass btn-sm head-cta" href="#contact">프로젝트 문의</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>
+          <span class="pulse" aria-hidden="true"></span>
+          AVAILABLE FOR WORK <span class="eyebrow-sep">/</span> 2026
+        </p>
+
+        <h1 class="hero-title" data-reveal style="--d:.05s">
+          아이디어를 <em>하루 만에</em><br>
+          작동하는 제품으로
+        </h1>
+
+        <p class="hero-sub" data-reveal style="--d:.12s">
+          기획·제작·배포를 한 사람이 끝내는 <strong>1인 AI 자동화 스튜디오</strong>입니다.
+          3D 인터랙티브 웹, AI 콘텐츠 파이프라인, 판매·제휴까지 —
+          목업이 아니라 실제로 돌아가는 것만 만듭니다.
+        </p>
+
+        <div class="hero-cta" data-reveal style="--d:.18s">
+          <a class="btn btn-primary" href="#works">
+            프로젝트 보기
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">외주·협업 문의</a>
+        </div>
+
+        <dl class="hero-stats" data-reveal style="--d:.26s">
+          <div><dt>라이브 프로덕트</dt><dd>03</dd></div>
+          <div><dt>프롬프트 수록</dt><dd>50</dd></div>
+          <div><dt>기획·제작·배포</dt><dd>1인</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true"></div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span class="scroll-line"></span>SCROLL</div>
+  </section>
+
+  <!-- ================= WORKS ================= -->
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-sm" data-reveal>SELECTED WORKS</p>
+          <h2 id="works-title" data-reveal style="--d:.05s">지금 돌아가고 있는 것들</h2>
+        </div>
+        <p class="section-sub" data-reveal style="--d:.1s">
+          직접 만들고 배포해서 지금 운영 중인 프로덕트입니다.<br>
+          카드를 누르면 실제 사이트로 이동합니다.
+        </p>
+      </div>
+
+      <div class="bento">
+        <!-- 01 -->
+        <article class="work tilt span-7" data-reveal style="--d:.05s">
+          <a class="work-link" href="https://tohui8.github.io/ai-tool-finder/" target="_blank" rel="noopener">
+            <div class="work-media">
+              <img src="assets/work-ai-tool-finder.png" alt="AI 툴 파인더 사이트 첫 화면" width="1200" height="560" loading="lazy" decoding="async">
+              <span class="work-badge">LIVE</span>
+            </div>
+            <div class="work-body">
+              <p class="work-kicker">01 <span>/</span> WEB APP</p>
+              <h3>AI Tool Finder</h3>
+              <p class="work-desc">
+                무료 AI 툴 16종의 무료 범위를 목적·요금제로 비교하고,
+                블로그·릴스·업무용 프롬프트를 3초 만에 만들어 복사하는 웹 도구.
+                빌드 도구 없이 순수 HTML/CSS/JS로 만들어 정적 호스팅에 올렸습니다.
+              </p>
+              <ul class="tags">
+                <li>Vanilla JS</li><li>Prompt Engine</li><li>GitHub Pages</li>
+              </ul>
+              <span class="work-cta">사이트 열기
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 02 -->
+        <article class="work tilt span-5" data-reveal style="--d:.1s">
+          <a class="work-link" href="https://litt.ly/isuyeon682/sale/mbm3d1l" target="_blank" rel="noopener">
+            <div class="work-media work-media-cover">
+              <img src="assets/work-prompt-pack.png" alt="실전 AI 프롬프트 50선 PDF 표지" width="1200" height="560" loading="lazy" decoding="async">
+              <span class="work-badge work-badge-price">4,900원</span>
+            </div>
+            <div class="work-body">
+              <p class="work-kicker">02 <span>/</span> DIGITAL PRODUCT</p>
+              <h3>실전 AI 프롬프트 50선</h3>
+              <p class="work-desc">
+                복사해서 바로 쓰는 업무·수익화 프롬프트 50개를 A4 20쪽 PDF로 정리했습니다.
+                리틀리에서 결제와 다운로드까지 한 번에 이어집니다.
+              </p>
+              <ul class="tags">
+                <li>PDF 20p</li><li>Littly</li><li>결제 연동</li>
+              </ul>
+              <span class="work-cta">구매 페이지
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <!-- 03 -->
+        <article class="work work-wide tilt span-12" data-reveal style="--d:.15s">
+          <a class="work-link" href="https://tohui8.github.io/Isuyeon682/" target="_blank" rel="noopener">
+            <div class="work-media">
+              <img src="assets/work-linkhub.png" alt="@isuyeon682 링크 허브 페이지 첫 화면" width="1200" height="560" loading="lazy" decoding="async">
+              <span class="work-badge">LIVE</span>
+            </div>
+            <div class="work-body">
+              <p class="work-kicker">03 <span>/</span> LINK IN BIO</p>
+              <h3>@isuyeon682 링크 &amp; 수익 허브</h3>
+              <p class="work-desc">
+                인스타 릴스 자동 발행과 쿠팡 파트너스·제휴 링크를 한 페이지에 모은 링크인바이오.
+                AI 툴 파인더와 프롬프트 팩으로 이어지는 수익 동선을 직접 설계하고 운영합니다.
+              </p>
+              <ul class="tags">
+                <li>Link-in-bio</li><li>Affiliate</li><li>Content Ops</li>
+              </ul>
+              <span class="work-cta">링크 허브 열기
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-sm" data-reveal>SERVICES &amp; AUTOMATION</p>
+          <h2 id="services-title" data-reveal style="--d:.05s">맡길 수 있는 일</h2>
+        </div>
+        <p class="section-sub" data-reveal style="--d:.1s">
+          기획부터 배포까지 한 사람이 처리합니다.<br>
+          그래서 중간에서 말이 바뀌거나, 만든 사람을 찾지 못하는 일이 없습니다.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <article class="service tilt" data-reveal style="--d:.04s">
+          <span class="service-num" aria-hidden="true">01</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2.6 20.5 7.5v9L12 21.4 3.5 16.5v-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 2.6v9.4l8.5 4.9M12 12 3.5 16.9" stroke="currentColor" stroke-width="1.2" opacity=".7"/></svg>
+          </span>
+          <h3>3D·인터랙티브 웹</h3>
+          <p>브랜드에 맞는 3D 랜딩, 스크롤 모션, 마우스에 반응하는 인터랙션을 Three.js로 직접 만듭니다.</p>
+          <ul class="service-list">
+            <li>3D 히어로 · WebGL 씬 설계</li>
+            <li>반응형 · 모바일 성능 최적화</li>
+            <li>GitHub Pages · Cloudflare 배포</li>
+          </ul>
+        </article>
+
+        <article class="service tilt" data-reveal style="--d:.08s">
+          <span class="service-num" aria-hidden="true">02</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M18.6 16.2l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7z" fill="currentColor" opacity=".85"/></svg>
+          </span>
+          <h3>AI 콘텐츠·SNS 자동화</h3>
+          <p>릴스 카드뉴스 제작부터 예약 발행·동시 발행까지, 매일 반복하던 작업을 파이프라인으로 줄입니다.</p>
+          <ul class="service-list">
+            <li>카드뉴스·릴스 템플릿 설계</li>
+            <li>예약 발행 · 인스타·블로그 동시 발행</li>
+            <li>콘텐츠 지표 점검과 개선</li>
+          </ul>
+        </article>
+
+        <article class="service tilt" data-reveal style="--d:.12s">
+          <span class="service-num" aria-hidden="true">03</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><rect x="3" y="4.5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10 10 12.5 7.5 15M12.5 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>프롬프트 엔지니어링</h3>
+          <p>업무에 맞는 프롬프트 세트를 만들고, 팀이 같이 쓸 수 있는 문서로 정리해 넘깁니다.</p>
+          <ul class="service-list">
+            <li>목적별 프롬프트 세트 제작</li>
+            <li>톤·형식·검증 규칙 표준화</li>
+            <li>사용 가이드 · 핸드오버 문서</li>
+          </ul>
+        </article>
+
+        <article class="service tilt" data-reveal style="--d:.16s">
+          <span class="service-num" aria-hidden="true">04</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M13.6 2.8c3.4.7 6.1 3.4 6.8 6.8l-8 8-1.4-3-3-1.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 15.9c-1.6.4-2.6 1.5-3 3.1-.2 1-.9 1.6-2 1.8 1.2 1 2.6 1.4 4.2 1.1 2-.4 3.3-1.9 3.3-3.9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <h3>소액 MVP 제작</h3>
+          <p>검증이 필요한 아이디어를 짧은 주기로 실제 써볼 수 있는 형태까지 만들어 배포합니다.</p>
+          <ul class="service-list">
+            <li>1주 단위로 끊은 범위 설정</li>
+            <li>폼 · 결제 · 링크 연결</li>
+            <li>배포와 운영 인계</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section class="section section-stack" id="stack" aria-labelledby="stack-title">
+    <div class="shell">
+      <div class="stack-panel" data-reveal>
+        <div class="stack-head">
+          <p class="eyebrow eyebrow-sm">TECH STACK</p>
+          <h2 id="stack-title">쓰는 도구</h2>
+          <p class="stack-note">
+            무거운 프레임워크 대신, 정적 호스팅에 바로 올라가는 구성을 기본으로 합니다.
+            필요하면 그때 맞는 도구를 붙입니다.
+          </p>
+        </div>
+        <ul class="stack-tags">
+          <li>Three.js</li>
+          <li>WebGL</li>
+          <li>JavaScript</li>
+          <li>HTML / CSS</li>
+          <li>AI Agents</li>
+          <li>Prompt Engineering</li>
+          <li>Automation</li>
+          <li>GitHub Pages</li>
+          <li>Cloudflare Pages</li>
+          <li>Pretendard</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="contact-panel" data-reveal>
+        <div class="contact-glow" aria-hidden="true"></div>
+        <div class="contact-copy">
+          <p class="eyebrow eyebrow-sm">CONTACT</p>
+          <h2 id="contact-title">다음 프로젝트,<br>같이 만들까요?</h2>
+          <p>
+            3D 웹사이트, AI 자동화, 프롬프트 세트 — 범위가 아직 정해지지 않았어도 괜찮습니다.
+            인스타 DM으로 편하게 말씀해 주세요.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://www.instagram.com/isuyeon682/" target="_blank" rel="noopener">
+              인스타 DM 보내기
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://litt.ly/isuyeon682" target="_blank" rel="noopener">리틀리 페이지</a>
+          </div>
+        </div>
+
+        <ul class="contact-meta">
+          <li>
+            <span class="meta-label">INSTAGRAM</span>
+            <a href="https://www.instagram.com/isuyeon682/" target="_blank" rel="noopener">@isuyeon682</a>
+            <span class="meta-note">가장 빠른 연락</span>
+          </li>
+          <li>
+            <span class="meta-label">LITTLY</span>
+            <a href="https://litt.ly/isuyeon682" target="_blank" rel="noopener">litt.ly/isuyeon682</a>
+            <span class="meta-note">프로필 · 상품</span>
+          </li>
+          <li>
+            <span class="meta-label">GITHUB</span>
+            <a href="https://github.com/tohui8" target="_blank" rel="noopener">github.com/tohui8</a>
+            <span class="meta-note">코드 · 배포</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-inner">
+    <div class="foot-brand">
+      <span class="brand-mark brand-mark-sm" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+          <path d="M16 4.5 27 10.8v10.4L16 27.5 5 21.2V10.8z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="16" cy="15.9" r="2" fill="#818cf8"/>
+        </svg>
+      </span>
+      <span>
+        <strong data-brand-name>TOHUI</strong> STUDIO<span class="foot-sep">·</span><span data-brand-tagline>1인 AI 자동화 스튜디오</span>
+      </span>
+    </div>
+    <p class="foot-meta">© <span id="year">2026</span> TOHUI STUDIO <span class="foot-sep">·</span> Three.js · WebGL · GitHub Pages</p>
+    <nav class="foot-links" aria-label="바로가기">
+      <a href="https://www.instagram.com/isuyeon682/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://github.com/tohui8" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">맨 위로</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Three.js (UMD). 실패하면 main.js가 jsDelivr로 한 번 더 시도하고, 그것도 실패하면 CSS 배경으로 넘어갑니다. -->
+<script defer src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>
