@@ -18,10 +18,13 @@ echo "2) remote + push"
 git init -q 2>/dev/null || true
 git remote remove origin 2>/dev/null || true
 git remote add origin "https://github.com/$REPO.git"
-git fetch --depth=1 origin 2>/dev/null && git -c commit.gpgsign=false merge --allow-unrelated-histories --no-edit FETCH_HEAD || true
+git fetch --depth=1 origin 2>/dev/null && \
+  git -c user.name="tohui8" -c user.email="tohui8@users.noreply.github.com" -c commit.gpgsign=false \
+      merge --allow-unrelated-histories --no-edit FETCH_HEAD || true
 git branch -M main
 git add -A
-git -c commit.gpgsign=false commit -q -m "TOHUI STUDIO — 3D interactive studio site" || echo "  (nothing new to commit)"
+git -c user.name="tohui8" -c user.email="tohui8@users.noreply.github.com" -c commit.gpgsign=false \
+    commit -q -m "TOHUI STUDIO — 3D interactive studio site" || echo "  (nothing new to commit)"
 git push -u origin main
 
 echo "3) Pages"
