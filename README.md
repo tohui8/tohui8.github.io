@@ -61,6 +61,8 @@ python3 -m http.server 8000
 | 모바일 390×844 | 가로 넘침 없음(390=390), DPR 2 자동 제한 |
 | 1024 / 768 / 1280 / 1920 | 넘침 없음 |
 | 3D 틸트 | 카드 hover 시 rotateX 1.35° 적용 확인 |
+| 모션 최소화 설정 | 한 프레임만 렌더(draw call 9), 모든 콘텐츠 표시 |
+| Three.js CDN 차단 | 에러 0건, CSS 그라데이션 배경으로 자동 대체 |
 | 스크롤 반응 | 진행 바 56.8%, 카메라·색조 전환 확인 |
 
 스크린샷: `downloads/ai_studio_preview_desktop.png`, `downloads/ai_studio_preview_mobile.png`
